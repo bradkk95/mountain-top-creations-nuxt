@@ -1,8 +1,102 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Force dark variant to only trigger on .dark class, never from media query */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Teal accent — vibrant, pops on dark ── */
+  --color-teal-50:  #EAFAF8;
+  --color-teal-100: #C4F4EE;
+  --color-teal-200: #88EAE1;
+  --color-teal-300: #44D9CE;
+  --color-teal-400: #1CC7B4;
+  --color-teal-500: #17A99A;
+  --color-teal-600: #138A7C;
+  --color-teal-700: #0F6B60;
+  --color-teal-800: #0A4842;
+  --color-teal-900: #062E2A;
+  --color-teal-950: #031918;
+
+  /* ── Dark backgrounds — warm charcoal-slate ── */
+  --color-zinc-950: #0E1117;
+  --color-zinc-900: #161D27;
+  --color-zinc-800: #1E2836;
+  --color-zinc-700: #283748;
+  --color-zinc-600: #364A60;
+
+  /* ── Stone — clean cool-neutral text ── */
+  --color-stone-50:  #F8FAFC;
+  --color-stone-100: #F1F5F9;
+  --color-stone-200: #E2E8F0;
+  --color-stone-300: #CBD5E1;
+  --color-stone-400: #94A3B8;
+  --color-stone-500: #64748B;
+  --color-stone-600: #475569;
+  --color-stone-700: #334155;
+  --color-stone-800: #1E293B;
+  --color-stone-900: #0F172A;
+
+  /* ── Primary = teal ── */
+  --color-primary-50:  #EAFAF8;
+  --color-primary-100: #C4F4EE;
+  --color-primary-200: #88EAE1;
+  --color-primary-300: #44D9CE;
+  --color-primary-400: #1CC7B4;
+  --color-primary-500: #17A99A;
+  --color-primary-600: #138A7C;
+  --color-primary-700: #0F6B60;
+  --color-primary-800: #0A4842;
+  --color-primary-900: #062E2A;
+  --color-primary-950: #031918;
+
+  --font-serif: "Georgia", "Times New Roman", serif;
+
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-fade-up: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-aurora1: aurora1 16s ease-in-out infinite;
+  --animate-aurora2: aurora2 20s ease-in-out infinite;
+}
+
+
+/* Dark mode explosion transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+.dark::view-transition-old(root) { z-index: 9999; }
+.dark::view-transition-new(root) { z-index: 1; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes aurora1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, -40px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+@keyframes aurora2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, 30px) scale(0.9); }
+  66% { transform: translate(40px, -20px) scale(1.15); }
+}
 
 @layer base {
-  html { scroll-behavior: smooth; color-scheme: light; }
-  body { @apply bg-white text-stone-900; }
+  html { scroll-behavior: smooth; }
+  html.dark { color-scheme: dark; }
+  body { background: #F8FAFC; color: #0F172A; }
+  .dark body { background: #0E1117; color: #E2E8F0; }
 }

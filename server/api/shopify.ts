@@ -18,6 +18,7 @@ const PRODUCT_FRAGMENT = `
     id
     handle
     title
+    productType
     description
     descriptionHtml
     availableForSale
@@ -124,10 +125,11 @@ export async function addCartLines(cartId: string, lines: { merchandiseId: strin
     `mutation addLines($cartId: ID!, $lines: [CartLineInput!]!) {
       cartLinesAdd(cartId: $cartId, lines: $lines) {
         cart { id checkoutUrl totalQuantity
+          cost { totalAmount { amount currencyCode } }
           lines(first: 100) { edges { node {
             id quantity
             merchandise { ... on ProductVariant { id title price { amount currencyCode }
-              product { title featuredImage { url } }
+              product { title featuredImage { url altText } }
               selectedOptions { name value }
             }}
           }}}

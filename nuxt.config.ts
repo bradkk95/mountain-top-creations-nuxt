@@ -4,7 +4,11 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ["@nuxtjs/tailwindcss", "@nuxt/icon", "@vueuse/nuxt"],
+  modules: ["@nuxt/ui", "@vueuse/nuxt"],
+  colorMode: {
+    classSuffix: "",
+    preference: "dark",
+  },
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
     shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN,

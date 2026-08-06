@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@nuxt/icon": "^2.2.1",
-    "@nuxt/ui": "^4.6.1",
+    "@nuxt/ui": "^4.8.1",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@shopify/storefront-api-client": "^1.0.10",
     "@vueuse/core": "^14.2.1",
